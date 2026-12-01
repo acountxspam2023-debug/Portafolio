@@ -7,7 +7,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
@@ -17,11 +17,12 @@
                         serif: ['Playfair Display', 'serif'],
                     },
                     colors: {
-                        paper: '#FAF8F5',
-                        linen: '#F2EFE9',
-                        ink: '#1C1917',
-                        muted: '#57534E',
-                        sage: '#5A6B5C',
+                        paper: '#F9F7F2',
+                        linen: '#EFECE4',
+                        ink: '#1A1816',
+                        muted: '#5C5752',
+                        sage: '#4A6151',
+                        clay: '#B86B52',
                     }
                 }
             }
@@ -29,12 +30,12 @@
     </script>
     <style>
         body {
-            background-color: #FAF8F5;
-            color: #1C1917;
+            background-color: #F9F7F2;
+            color: #1A1816;
         }
         .reveal {
             opacity: 0;
-            transform: translateY(20px);
+            transform: translateY(22px);
             transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .reveal.visible {
@@ -42,17 +43,34 @@
             transform: translateY(0);
         }
         .hairline {
-            border-color: rgba(28, 25, 23, 0.1);
+            border-color: rgba(26, 24, 22, 0.09);
+        }
+        .soft-card {
+            background: rgba(255, 255, 255, 0.72);
+            border: 1px solid rgba(26, 24, 22, 0.08);
+            box-shadow: 0 10px 35px -10px rgba(26, 24, 22, 0.05);
+            backdrop-filter: blur(8px);
+            transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+        .soft-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 18px 40px -12px rgba(26, 24, 22, 0.09);
+            border-color: rgba(74, 97, 81, 0.28);
+        }
+        .ambient-blob {
+            filter: blur(80px);
+            pointer-events: none;
         }
     </style>
 </head>
 <body class="antialiased selection:bg-sage/20 selection:text-ink">
 
     <!-- Navbar -->
-    <nav class="fixed top-0 w-full z-50 bg-paper/85 backdrop-blur-md border-b hairline">
+    <nav class="fixed top-0 w-full z-50 bg-paper/80 backdrop-blur-md border-b hairline">
         <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-            <a href="#inicio" class="font-serif text-xl tracking-tight text-ink">
-                Isaac <span class="italic text-sage">Pastrana</span>
+            <a href="#inicio" class="font-serif text-xl tracking-tight text-ink flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-clay"></span>
+                <span>Isaac <span class="italic text-sage">Pastrana</span></span>
             </a>
 
             <div class="hidden md:flex items-center space-x-8 text-sm text-muted">
@@ -78,30 +96,43 @@
             <a href="#experiencia" class="block py-1 text-muted hover:text-ink">Experiencia</a>
             <a href="#musica" class="block py-1 text-muted hover:text-ink">Música</a>
             <a href="#formacion" class="block py-1 text-muted hover:text-ink">CV & Skills</a>
-            <a href="#contacto" class="block py-1 text-sage font-medium">Contacto</a>
+            <a href="#contacto" class="block py-1 text-clay font-medium">Contacto</a>
         </div>
     </nav>
 
     <!-- Hero -->
-    <section id="inicio" class="min-h-[92vh] flex items-center pt-20">
-        <div class="max-w-5xl mx-auto px-6 py-20 text-center reveal">
-            <p class="text-xs uppercase tracking-[0.25em] text-sage mb-6">
-                CDMX · Artist Management & Booking · Business Development
-            </p>
+    <section id="inicio" class="min-h-[94vh] flex items-center relative pt-20 overflow-hidden">
+        <!-- Destellos orgánicos muy suaves -->
+        <div class="ambient-blob absolute -top-24 -left-24 w-96 h-96 rounded-full bg-sage/15"></div>
+        <div class="ambient-blob absolute bottom-0 -right-24 w-[28rem] h-[28rem] rounded-full bg-clay/15"></div>
 
-            <h1 class="font-serif text-5xl sm:text-7xl md:text-8xl font-normal tracking-tight text-ink leading-[1.05] mb-8">
+        <div class="max-w-5xl mx-auto px-6 py-20 text-center relative z-10 reveal">
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/70 border hairline text-xs uppercase tracking-[0.2em] text-sage mb-8 shadow-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-clay"></span>
+                CDMX · Portafolio & CV
+            </div>
+
+            <h1 class="font-serif text-5xl sm:text-7xl md:text-[5.5rem] font-normal tracking-tight text-ink leading-[1.03] mb-7">
                 Isaac <span class="italic font-light text-sage">Pastrana</span>
             </h1>
 
+            <div class="flex flex-wrap items-center justify-center gap-2 mb-8">
+                <span class="px-3.5 py-1 rounded-full bg-linen text-xs text-ink/80 tracking-wide">Artist Management & Booking</span>
+                <span class="text-clay/60">·</span>
+                <span class="px-3.5 py-1 rounded-full bg-linen text-xs text-ink/80 tracking-wide">Business Development</span>
+                <span class="text-clay/60">·</span>
+                <span class="px-3.5 py-1 rounded-full bg-linen text-xs text-ink/80 tracking-wide">Operaciones & Eventos</span>
+            </div>
+
             <p class="text-base md:text-lg text-muted max-w-2xl mx-auto leading-relaxed mb-12 font-light">
-                Administración de Negocios de la Comunicación y el Entretenimiento. Combino sensibilidad creativa con sistemas operativos, finanzas y estrategia basada en datos para escalar agencias, eventos y rosters musicales.
+                Administración de Negocios de la Comunicación y el Entretenimiento. Combino sensibilidad artística con sistemas operativos, finanzas y estrategia basada en datos para escalar agencias, eventos y rosters musicales.
             </p>
 
             <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="#experiencia" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-ink text-paper hover:bg-sage transition-colors text-sm tracking-wide">
-                    Ver portafolio
+                <a href="#experiencia" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-ink text-paper hover:bg-sage transition-all text-sm tracking-wide shadow-md shadow-ink/10">
+                    Explorar portafolio
                 </a>
-                <a href="#contacto" class="w-full sm:w-auto px-8 py-3.5 rounded-full border border-ink/20 text-ink hover:border-ink transition-colors text-sm tracking-wide">
+                <a href="#contacto" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-white/70 border hairline text-ink hover:border-sage hover:text-sage transition-all text-sm tracking-wide">
                     Hablemos
                 </a>
             </div>
@@ -109,19 +140,22 @@
     </section>
 
     <!-- Perfil Profesional -->
-    <section id="acerca" class="py-24 border-t hairline">
+    <section id="acerca" class="py-24 md:py-28 border-t hairline">
         <div class="max-w-6xl mx-auto px-6">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
                 <div class="lg:col-span-5 reveal">
-                    <div class="rounded-2xl overflow-hidden bg-linen border hairline aspect-[4/5]">
-                        <img src="./hola/perfil.jpg" alt="Isaac Brandon Rodríguez Pastrana" class="w-full h-full object-cover">
+                    <div class="relative">
+                        <div class="absolute -inset-3 rounded-3xl border border-sage/20 -rotate-2 pointer-events-none"></div>
+                        <div class="relative rounded-2xl overflow-hidden bg-linen border hairline aspect-[4/5] shadow-lg shadow-ink/5">
+                            <img src="./hola/perfil.jpg" alt="Isaac Brandon Rodríguez Pastrana" class="w-full h-full object-cover">
+                        </div>
                     </div>
                 </div>
 
                 <div class="lg:col-span-7 reveal">
-                    <p class="text-xs uppercase tracking-[0.2em] text-sage mb-3">Perfil Profesional</p>
+                    <p class="text-xs uppercase tracking-[0.22em] text-clay mb-3 font-medium">Perfil Profesional</p>
                     <h2 class="font-serif text-3xl md:text-5xl text-ink mb-6 leading-tight">
-                        Ejecución creativa con <span class="italic">disciplina operativa</span>
+                        Ejecución creativa con <span class="italic text-sage">disciplina operativa</span>
                     </h2>
 
                     <div class="space-y-5 text-muted text-base md:text-lg leading-relaxed font-light mb-10">
@@ -133,17 +167,17 @@
                         </p>
                     </div>
 
-                    <div class="grid grid-cols-3 gap-6 pt-8 border-t hairline">
-                        <div>
-                            <p class="font-serif text-3xl md:text-4xl text-ink">+170</p>
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t hairline">
+                        <div class="soft-card rounded-2xl p-4">
+                            <p class="font-serif text-2xl md:text-3xl text-sage">+170</p>
                             <p class="text-xs text-muted mt-1">Ferias y festivales prospectados</p>
                         </div>
-                        <div>
-                            <p class="font-serif text-3xl md:text-4xl text-ink">125K</p>
+                        <div class="soft-card rounded-2xl p-4">
+                            <p class="font-serif text-2xl md:text-3xl text-ink">125K</p>
                             <p class="text-xs text-muted mt-1">Impresiones en 30 días (73% orgánico)</p>
                         </div>
-                        <div>
-                            <p class="font-serif text-3xl md:text-4xl text-ink">B2B</p>
+                        <div class="soft-card rounded-2xl p-4">
+                            <p class="font-serif text-2xl md:text-3xl text-clay">B2B</p>
                             <p class="text-xs text-muted mt-1">Booking, patrocinios y A&R</p>
                         </div>
                     </div>
@@ -153,87 +187,88 @@
     </section>
 
     <!-- Experiencia y Proyectos -->
-    <section id="experiencia" class="py-24 border-t hairline bg-linen/50">
+    <section id="experiencia" class="py-24 md:py-28 border-t hairline bg-linen/55">
         <div class="max-w-6xl mx-auto px-6">
-            <div class="max-w-2xl mb-20 reveal">
-                <p class="text-xs uppercase tracking-[0.2em] text-sage mb-3">Trayectoria & Casos de Estudio</p>
-                <h2 class="font-serif text-3xl md:text-5xl text-ink mb-4">Experiencia y Proyectos</h2>
-                <p class="text-muted text-base md:text-lg font-light">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-20 reveal">
+                <div class="max-w-2xl">
+                    <p class="text-xs uppercase tracking-[0.22em] text-clay mb-3 font-medium">Trayectoria & Casos de Estudio</p>
+                    <h2 class="font-serif text-3xl md:text-5xl text-ink">Experiencia y Proyectos</h2>
+                </div>
+                <p class="text-muted text-sm md:text-base font-light max-w-sm">
                     Gestión de talento, giras, operación de eventos masivos y dirección creativa.
                 </p>
             </div>
 
             <div class="space-y-28">
 
-                <!-- 1. KAIMÁN ENTRETENIMIENTO -->
+                <!-- 01. KAIMÁN ENTRETENIMIENTO -->
                 <article class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start reveal">
                     <div class="lg:col-span-6 space-y-6">
-                        <div>
-                            <p class="text-xs uppercase tracking-[0.18em] text-sage mb-2">Enero — Julio 2026</p>
-                            <h3 class="font-serif text-3xl md:text-4xl text-ink">Kaimán Entretenimiento</h3>
-                            <p class="text-sm text-muted mt-1 font-medium">Artist Management & Booking</p>
+                        <div class="flex items-baseline gap-4">
+                            <span class="font-serif italic text-4xl text-clay/60">01</span>
+                            <div>
+                                <p class="text-xs uppercase tracking-[0.18em] text-sage font-medium">Enero — Julio 2026</p>
+                                <h3 class="font-serif text-3xl md:text-4xl text-ink mt-1">Kaimán Entretenimiento</h3>
+                                <p class="text-sm text-muted mt-1 font-medium">Artist Management & Booking</p>
+                            </div>
                         </div>
 
-                        <ul class="space-y-3.5 text-muted text-sm md:text-base leading-relaxed font-light">
-                            <li><strong class="text-ink font-medium">Booking y giras:</strong> Trazado de rutas y presupuestos operativos para roster independiente (Los Choclok, Okills, Miki Deb), garantizando rentabilidad por fecha.</li>
-                            <li><strong class="text-ink font-medium">Sistema operativo (Notion):</strong> Diseño e implementación desde cero de la base de datos operativa de la agencia para monitoreo de KPIs y seguimiento del equipo.</li>
-                            <li><strong class="text-ink font-medium">Inteligencia de mercado:</strong> Base de datos de 72 ferias y carnavales de México (feb-abr 2026) por afinidad de género y prospección de +100 festivales.</li>
-                            <li><strong class="text-ink font-medium">Expansión internacional:</strong> Pitch de gira europea 2027 para Los Choclok (España, Portugal, Francia) con lógica de routing y aplicación a showcase de WOMEX.</li>
-                            <li><strong class="text-ink font-medium">Alianzas B2B y PR:</strong> Pitching de patrocinios con marcas de alimentos, bebidas y retail nacional mediante EPKs enfocados en alcance en festivales masivos (EDC).</li>
+                        <ul class="space-y-3.5 text-muted text-sm md:text-base leading-relaxed font-light pl-2 border-l-2 border-sage/25">
+                            <li class="pl-4"><strong class="text-ink font-medium">Booking y giras:</strong> Trazado de rutas y presupuestos operativos para roster independiente (Los Choclok, Okills, Miki Deb), garantizando rentabilidad por fecha.</li>
+                            <li class="pl-4"><strong class="text-ink font-medium">Sistema operativo (Notion):</strong> Diseño e implementación desde cero de la base de datos operativa de la agencia para monitoreo de KPIs y seguimiento del equipo.</li>
+                            <li class="pl-4"><strong class="text-ink font-medium">Inteligencia de mercado:</strong> Base de datos de 72 ferias y carnavales de México (feb-abr 2026) por afinidad de género y prospección de +100 festivales.</li>
+                            <li class="pl-4"><strong class="text-ink font-medium">Expansión internacional:</strong> Pitch de gira europea 2027 para Los Choclok (España, Portugal, Francia) con lógica de routing y aplicación a showcase de WOMEX.</li>
+                            <li class="pl-4"><strong class="text-ink font-medium">Alianzas B2B y PR:</strong> Pitching de patrocinios con marcas de alimentos, bebidas y retail nacional mediante EPKs enfocados en alcance en festivales masivos (EDC).</li>
                         </ul>
                     </div>
 
                     <!-- ESPACIO RESERVADO PARA FOTOS Y VIDEOS DE KAIMÁN -->
                     <div class="lg:col-span-6 space-y-5">
-                        <div class="rounded-2xl bg-paper border border-dashed border-ink/20 p-10 flex flex-col items-center justify-center text-center min-h-[280px]">
-                            <p class="font-serif text-xl text-ink">Galería Kaimán Entretenimiento</p>
+                        <div class="soft-card rounded-2xl border-dashed border-2 border-sage/30 p-10 flex flex-col items-center justify-center text-center min-h-[260px]">
+                            <span class="text-xs uppercase tracking-widest text-clay mb-2">Próximamente</span>
+                            <p class="font-serif text-2xl text-ink">Galería Kaimán Entretenimiento</p>
                             <p class="text-xs text-muted mt-2 max-w-xs">Espacio listo para fotos de shows, EPKs, festivales y material del roster.</p>
                         </div>
-                        <div class="rounded-2xl bg-paper border border-dashed border-ink/20 p-6 flex items-center justify-center text-center aspect-video">
+                        <div class="soft-card rounded-2xl border-dashed border-2 border-sage/30 p-6 flex items-center justify-center text-center aspect-video">
                             <div>
                                 <p class="font-serif text-lg text-ink">Video / Reel Destacado</p>
-                                <p class="text-xs text-muted mt-1">Próximamente</p>
+                                <p class="text-xs text-muted mt-1">Espacio listo para video de Kaimán</p>
                             </div>
                         </div>
                     </div>
                 </article>
 
-                <!-- 2. FLAG CITY — ESTA VA POR TI MA -->
+                <!-- 02. FLAG CITY — ESTA VA POR TI MA -->
                 <article class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start reveal pt-16 border-t hairline">
                     <!-- Carrusel (SIN RECORTAR FOTOS: object-contain) -->
-                    <div class="lg:col-span-6 space-y-5">
-                        <div class="carousel relative rounded-2xl overflow-hidden bg-linen border hairline h-[380px] sm:h-[460px]" data-carousel>
+                    <div class="lg:col-span-6">
+                        <div class="carousel relative rounded-2xl overflow-hidden bg-white border hairline shadow-md shadow-ink/5 h-[400px] sm:h-[480px]" data-carousel>
                             <div class="carousel-track relative w-full h-full">
-                                <img src="./hola/estavaxti.jpg" alt="Flag City - Esta va por ti ma 1" class="carousel-item absolute inset-0 w-full h-full object-contain p-2 transition-opacity duration-500 opacity-100">
-                                <img src="./hola/estavaxporti1.jpg" alt="Flag City - Esta va por ti ma 2" class="carousel-item absolute inset-0 w-full h-full object-contain p-2 transition-opacity duration-500 opacity-0 pointer-events-none">
-                                <img src="./hola/estavaxporti2.jpg" alt="Flag City - Esta va por ti ma 3" class="carousel-item absolute inset-0 w-full h-full object-contain p-2 transition-opacity duration-500 opacity-0 pointer-events-none">
+                                <img src="./hola/estavaxti.jpg" alt="Flag City - Esta va por ti ma 1" class="carousel-item absolute inset-0 w-full h-full object-contain p-3 transition-opacity duration-500 opacity-100">
+                                <img src="./hola/estavaxporti1.jpg" alt="Flag City - Esta va por ti ma 2" class="carousel-item absolute inset-0 w-full h-full object-contain p-3 transition-opacity duration-500 opacity-0 pointer-events-none">
+                                <img src="./hola/estavaxporti2.jpg" alt="Flag City - Esta va por ti ma 3" class="carousel-item absolute inset-0 w-full h-full object-contain p-3 transition-opacity duration-500 opacity-0 pointer-events-none">
                                 <!-- AQUÍ SE AGREGARÁN LAS FOTOS NUEVAS DE ESTA VA POR TI MA -->
                             </div>
 
-                            <button type="button" class="carousel-prev absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-paper/90 hover:bg-paper text-ink border hairline flex items-center justify-center shadow-sm transition">
+                            <button type="button" class="carousel-prev absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-paper/95 hover:bg-ink hover:text-paper text-ink border hairline flex items-center justify-center shadow-sm transition">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 19l-7-7 7-7"/></svg>
                             </button>
-                            <button type="button" class="carousel-next absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-paper/90 hover:bg-paper text-ink border hairline flex items-center justify-center shadow-sm transition">
+                            <button type="button" class="carousel-next absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-paper/95 hover:bg-ink hover:text-paper text-ink border hairline flex items-center justify-center shadow-sm transition">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 5l7 7-7 7"/></svg>
                             </button>
-                            <div class="carousel-dots absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2 bg-paper/80 px-3 py-1.5 rounded-full"></div>
-                        </div>
-
-                        <!-- Video local existente de Esta va por ti ma -->
-                        <div class="rounded-2xl overflow-hidden border hairline bg-ink/5">
-                            <video controls preload="metadata" class="w-full max-h-[360px] object-contain bg-black">
-                                <source src="./hola/estavaxti video.mp4" type="video/mp4">
-                                Tu navegador no soporta la reproducción de video.
-                            </video>
+                            <div class="carousel-dots absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2 bg-paper/90 px-3 py-1.5 rounded-full border hairline"></div>
                         </div>
                     </div>
 
                     <!-- Info + Video YouTube + Espacio para más clips -->
                     <div class="lg:col-span-6 space-y-6">
-                        <div>
-                            <p class="text-xs uppercase tracking-[0.18em] text-sage mb-2">Febrero — Julio 2025</p>
-                            <h3 class="font-serif text-3xl md:text-4xl text-ink">Flag City <span class="italic font-light text-muted">— Esta va por ti ma</span></h3>
-                            <p class="text-sm text-muted mt-1 font-medium">Logística y Finanzas</p>
+                        <div class="flex items-baseline gap-4">
+                            <span class="font-serif italic text-4xl text-clay/60">02</span>
+                            <div>
+                                <p class="text-xs uppercase tracking-[0.18em] text-sage font-medium">Febrero — Julio 2025</p>
+                                <h3 class="font-serif text-3xl md:text-4xl text-ink mt-1">Flag City <span class="italic font-light text-muted">— Esta va por ti ma</span></h3>
+                                <p class="text-sm text-muted mt-1 font-medium">Logística y Finanzas</p>
+                            </div>
                         </div>
 
                         <p class="text-muted text-sm md:text-base leading-relaxed font-light">
@@ -241,8 +276,8 @@
                         </p>
 
                         <div>
-                            <p class="text-xs uppercase tracking-[0.15em] text-muted mb-3">Video del Evento</p>
-                            <div class="relative w-full rounded-2xl overflow-hidden border hairline bg-black aspect-video">
+                            <p class="text-xs uppercase tracking-[0.15em] text-sage mb-3 font-medium">Video del Evento</p>
+                            <div class="relative w-full rounded-2xl overflow-hidden border hairline bg-black aspect-video shadow-md shadow-ink/5">
                                 <iframe class="absolute inset-0 w-full h-full"
                                     src="https://www.youtube.com/embed/BR3Aa59tgQE"
                                     title="Video de Flag City"
@@ -254,21 +289,24 @@
                         </div>
 
                         <!-- Espacio reservado para más videos/fotos -->
-                        <div class="rounded-2xl bg-paper border border-dashed border-ink/20 p-5 text-center">
+                        <div class="soft-card rounded-2xl border-dashed border-2 border-sage/30 p-5 text-center">
                             <p class="font-serif text-base text-ink">+ Más videos y fotos de "Esta va por ti ma"</p>
                             <p class="text-xs text-muted mt-1">Espacio listo para agregar el material adicional</p>
                         </div>
                     </div>
                 </article>
 
-                <!-- 3. VORTEX ENTERTAINMENT -->
+                <!-- 03. VORTEX ENTERTAINMENT -->
                 <article class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start reveal pt-16 border-t hairline">
-                    <!-- Info + Métricas + Video -->
+                    <!-- Info + Métricas + Videos (YouTube + Reel vertical de Beat Flow) -->
                     <div class="lg:col-span-6 lg:order-1 space-y-6">
-                        <div>
-                            <p class="text-xs uppercase tracking-[0.18em] text-sage mb-2">Febrero — Diciembre 2024</p>
-                            <h3 class="font-serif text-3xl md:text-4xl text-ink">Vortex Entertainment</h3>
-                            <p class="text-sm text-muted mt-1 font-medium">Cofundador · Dirección de Marketing & Contenido</p>
+                        <div class="flex items-baseline gap-4">
+                            <span class="font-serif italic text-4xl text-clay/60">03</span>
+                            <div>
+                                <p class="text-xs uppercase tracking-[0.18em] text-sage font-medium">Febrero — Diciembre 2024</p>
+                                <h3 class="font-serif text-3xl md:text-4xl text-ink mt-1">Vortex Entertainment</h3>
+                                <p class="text-sm text-muted mt-1 font-medium">Cofundador · Dirección de Marketing & Contenido</p>
+                            </div>
                         </div>
 
                         <p class="text-muted text-sm md:text-base leading-relaxed font-light">
@@ -276,57 +314,69 @@
                         </p>
 
                         <div class="grid grid-cols-2 gap-3">
-                            <div class="p-4 rounded-xl bg-paper border hairline">
-                                <p class="font-serif text-2xl text-ink">39K cuentas</p>
+                            <div class="soft-card p-4 rounded-xl">
+                                <p class="font-serif text-2xl text-sage">39K cuentas</p>
                                 <p class="text-xs text-muted mt-0.5">99% no seguidores · 73% orgánico</p>
                             </div>
-                            <div class="p-4 rounded-xl bg-paper border hairline">
+                            <div class="soft-card p-4 rounded-xl">
                                 <p class="font-serif text-2xl text-ink">125K</p>
                                 <p class="text-xs text-muted mt-0.5">Impresiones (+76% vs periodo anterior)</p>
                             </div>
-                            <div class="p-4 rounded-xl bg-paper border hairline">
+                            <div class="soft-card p-4 rounded-xl">
                                 <p class="font-serif text-2xl text-ink">3,360</p>
                                 <p class="text-xs text-muted mt-0.5">Visitas al perfil en 30 días (+64%)</p>
                             </div>
-                            <div class="p-4 rounded-xl bg-paper border hairline">
-                                <p class="font-serif text-2xl text-ink">11,538</p>
+                            <div class="soft-card p-4 rounded-xl">
+                                <p class="font-serif text-2xl text-clay">11,538</p>
                                 <p class="text-xs text-muted mt-0.5">Views IG Ads (3 días · $742 MXN)</p>
                             </div>
                         </div>
 
-                        <div>
-                            <p class="text-xs uppercase tracking-[0.15em] text-muted mb-3">Video de Campaña</p>
-                            <div class="relative w-full rounded-2xl overflow-hidden border hairline bg-black aspect-video">
-                                <iframe class="absolute inset-0 w-full h-full"
-                                    src="https://www.youtube.com/embed/HPeglMXTxUI"
-                                    title="Video de Vortex Entertainment"
-                                    frameborder="0"
-                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                    allowfullscreen>
-                                </iframe>
+                        <!-- Videos de Vortex: YouTube + Reel Vertical -->
+                        <div class="space-y-4 pt-2">
+                            <p class="text-xs uppercase tracking-[0.15em] text-sage font-medium">Videos de Campaña & Reels</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+                                <div class="sm:col-span-7 relative w-full rounded-2xl overflow-hidden border hairline bg-black aspect-video shadow-md shadow-ink/5">
+                                    <iframe class="absolute inset-0 w-full h-full"
+                                        src="https://www.youtube.com/embed/HPeglMXTxUI"
+                                        title="Video de Vortex Entertainment"
+                                        frameborder="0"
+                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                        allowfullscreen>
+                                    </iframe>
+                                </div>
+                                <!-- Reel vertical movido a Vortex -->
+                                <div class="sm:col-span-5 flex justify-center">
+                                    <div class="w-full max-w-[200px] rounded-2xl overflow-hidden border hairline bg-black aspect-[9/16] shadow-md shadow-ink/10">
+                                        <video controls preload="metadata" class="w-full h-full object-cover">
+                                            <source src="./hola/estavaxti video.mp4" type="video/mp4">
+                                            Tu navegador no soporta la reproducción de video.
+                                        </video>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Carrusel Vortex (object-contain para no recortar flyers) -->
                     <div class="lg:col-span-6 lg:order-2">
-                        <div class="carousel relative rounded-2xl overflow-hidden bg-linen border hairline h-[440px] sm:h-[520px]" data-carousel>
+                        <div class="carousel relative rounded-2xl overflow-hidden bg-white border hairline shadow-md shadow-ink/5 h-[460px] sm:h-[540px]" data-carousel>
                             <div class="carousel-track relative w-full h-full">
-                                <img src="./hola/lineup.PNG" alt="Vortex Lineup" class="carousel-item absolute inset-0 w-full h-full object-contain p-2 transition-opacity duration-500 opacity-100">
-                                <img src="./hola/flyer.png" alt="Vortex Flyer" class="carousel-item absolute inset-0 w-full h-full object-contain p-2 transition-opacity duration-500 opacity-0 pointer-events-none">
-                                <img src="./hola/chzter.PNG" alt="Vortex Artista 1" class="carousel-item absolute inset-0 w-full h-full object-contain p-2 transition-opacity duration-500 opacity-0 pointer-events-none">
-                                <img src="./hola/yuni.png" alt="Vortex Artista 2" class="carousel-item absolute inset-0 w-full h-full object-contain p-2 transition-opacity duration-500 opacity-0 pointer-events-none">
-                                <img src="./hola/eryv.PNG" alt="Vortex Artista 3" class="carousel-item absolute inset-0 w-full h-full object-contain p-2 transition-opacity duration-500 opacity-0 pointer-events-none">
-                                <img src="./hola/jeip.PNG" alt="Vortex Artista 4" class="carousel-item absolute inset-0 w-full h-full object-contain p-2 transition-opacity duration-500 opacity-0 pointer-events-none">
+                                <img src="./hola/lineup.PNG" alt="Vortex Lineup" class="carousel-item absolute inset-0 w-full h-full object-contain p-3 transition-opacity duration-500 opacity-100">
+                                <img src="./hola/flyer.png" alt="Vortex Flyer" class="carousel-item absolute inset-0 w-full h-full object-contain p-3 transition-opacity duration-500 opacity-0 pointer-events-none">
+                                <img src="./hola/chzter.PNG" alt="Vortex Artista 1" class="carousel-item absolute inset-0 w-full h-full object-contain p-3 transition-opacity duration-500 opacity-0 pointer-events-none">
+                                <img src="./hola/yuni.png" alt="Vortex Artista 2" class="carousel-item absolute inset-0 w-full h-full object-contain p-3 transition-opacity duration-500 opacity-0 pointer-events-none">
+                                <img src="./hola/eryv.PNG" alt="Vortex Artista 3" class="carousel-item absolute inset-0 w-full h-full object-contain p-3 transition-opacity duration-500 opacity-0 pointer-events-none">
+                                <img src="./hola/jeip.PNG" alt="Vortex Artista 4" class="carousel-item absolute inset-0 w-full h-full object-contain p-3 transition-opacity duration-500 opacity-0 pointer-events-none">
                             </div>
 
-                            <button type="button" class="carousel-prev absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-paper/90 hover:bg-paper text-ink border hairline flex items-center justify-center shadow-sm transition">
+                            <button type="button" class="carousel-prev absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-paper/95 hover:bg-ink hover:text-paper text-ink border hairline flex items-center justify-center shadow-sm transition">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 19l-7-7 7-7"/></svg>
                             </button>
-                            <button type="button" class="carousel-next absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-paper/90 hover:bg-paper text-ink border hairline flex items-center justify-center shadow-sm transition">
+                            <button type="button" class="carousel-next absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-paper/95 hover:bg-ink hover:text-paper text-ink border hairline flex items-center justify-center shadow-sm transition">
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 5l7 7-7 7"/></svg>
                             </button>
-                            <div class="carousel-dots absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2 bg-paper/80 px-3 py-1.5 rounded-full"></div>
+                            <div class="carousel-dots absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2 bg-paper/90 px-3 py-1.5 rounded-full border hairline"></div>
                         </div>
                     </div>
                 </article>
@@ -336,10 +386,10 @@
     </section>
 
     <!-- Música -->
-    <section id="musica" class="py-24 border-t hairline">
+    <section id="musica" class="py-24 md:py-28 border-t hairline">
         <div class="max-w-6xl mx-auto px-6">
             <div class="max-w-2xl mb-16 reveal">
-                <p class="text-xs uppercase tracking-[0.2em] text-sage mb-3">Audio & A&R</p>
+                <p class="text-xs uppercase tracking-[0.22em] text-clay mb-3 font-medium">Audio & A&R</p>
                 <h2 class="font-serif text-3xl md:text-5xl text-ink mb-4">Mi Música y Curaduría</h2>
                 <p class="text-muted text-base md:text-lg font-light">
                     Entiendo el negocio porque también vivo el proceso creativo desde el estudio.
@@ -347,8 +397,8 @@
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                <div class="rounded-2xl bg-linen/60 border hairline p-6 md:p-8 reveal">
-                    <h3 class="font-serif text-2xl text-ink mb-2">Mis Canciones <span class="italic text-muted">(Producción)</span></h3>
+                <div class="soft-card rounded-2xl p-6 md:p-8 reveal">
+                    <h3 class="font-serif text-2xl text-ink mb-2">Mis Canciones <span class="italic text-sage">(Producción)</span></h3>
                     <p class="text-muted text-sm mb-6 font-light">
                         Tracks en los que he participado en producción utilizando FL Studio y BandLab.
                     </p>
@@ -360,8 +410,8 @@
                     </iframe>
                 </div>
 
-                <div class="rounded-2xl bg-linen/60 border hairline p-6 md:p-8 reveal">
-                    <h3 class="font-serif text-2xl text-ink mb-2">Mi Playlist <span class="italic text-muted">(Curaduría / A&R)</span></h3>
+                <div class="soft-card rounded-2xl p-6 md:p-8 reveal">
+                    <h3 class="font-serif text-2xl text-ink mb-2">Mi Playlist <span class="italic text-sage">(Curaduría / A&R)</span></h3>
                     <p class="text-muted text-sm mb-6 font-light">
                         Selección curada personalmente que refleja mi criterio musical y búsqueda de nuevos talentos.
                     </p>
@@ -377,29 +427,29 @@
     </section>
 
     <!-- Formación, Habilidades y Certificaciones -->
-    <section id="formacion" class="py-24 border-t hairline bg-linen/50">
+    <section id="formacion" class="py-24 md:py-28 border-t hairline bg-linen/55">
         <div class="max-w-6xl mx-auto px-6">
             <div class="max-w-2xl mb-16 reveal">
-                <p class="text-xs uppercase tracking-[0.2em] text-sage mb-3">Currículum</p>
+                <p class="text-xs uppercase tracking-[0.22em] text-clay mb-3 font-medium">Currículum</p>
                 <h2 class="font-serif text-3xl md:text-5xl text-ink">Formación, Skills & Certificaciones</h2>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10 reveal">
-                <div class="rounded-2xl bg-paper border hairline p-6">
-                    <p class="text-xs uppercase tracking-wider text-sage">2022 — 2026 · Titulado</p>
+                <div class="soft-card rounded-2xl p-6">
+                    <p class="text-xs uppercase tracking-wider text-sage font-medium">2022 — 2026 · Titulado</p>
                     <h3 class="font-serif text-xl text-ink mt-2">Lic. en Administración de Negocios de la Comunicación y Entretenimiento</h3>
                     <p class="text-sm text-muted mt-2 font-light">Escuela Bancaria y Comercial (EBC)</p>
                 </div>
 
-                <div class="rounded-2xl bg-paper border hairline p-6">
-                    <p class="text-xs uppercase tracking-wider text-sage">2019 — 2022 · Titulado</p>
+                <div class="soft-card rounded-2xl p-6">
+                    <p class="text-xs uppercase tracking-wider text-sage font-medium">2019 — 2022 · Titulado</p>
                     <h3 class="font-serif text-xl text-ink mt-2">Técnico en Máquinas con Sistemas Automatizados</h3>
                     <p class="text-sm text-muted mt-2 font-light">CECyT No. 9 "Juan de Dios Bátiz" (IPN)</p>
                 </div>
 
-                <div class="rounded-2xl bg-paper border hairline p-6 flex flex-col justify-between">
+                <div class="soft-card rounded-2xl p-6 flex flex-col justify-between">
                     <div>
-                        <p class="text-xs uppercase tracking-wider text-sage">Idiomas</p>
+                        <p class="text-xs uppercase tracking-wider text-sage font-medium">Idiomas</p>
                         <h3 class="font-serif text-xl text-ink mt-2">Comunicación Internacional</h3>
                     </div>
                     <div class="space-y-2 mt-4 text-sm">
@@ -416,7 +466,7 @@
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
-                <div class="rounded-2xl bg-paper border hairline p-6">
+                <div class="soft-card rounded-2xl p-6">
                     <h3 class="font-serif text-lg text-ink mb-4">Booking & Negocio</h3>
                     <ul class="space-y-2 text-sm text-muted font-light">
                         <li>• Artist Management & Routing</li>
@@ -427,7 +477,7 @@
                     </ul>
                 </div>
 
-                <div class="rounded-2xl bg-paper border hairline p-6">
+                <div class="soft-card rounded-2xl p-6">
                     <h3 class="font-serif text-lg text-ink mb-4">Software & IA</h3>
                     <ul class="space-y-2 text-sm text-muted font-light">
                         <li>• Notion (Sistemas Operativos)</li>
@@ -438,7 +488,7 @@
                     </ul>
                 </div>
 
-                <div class="rounded-2xl bg-paper border hairline p-6">
+                <div class="soft-card rounded-2xl p-6">
                     <h3 class="font-serif text-lg text-ink mb-4">Producción & Creatividad</h3>
                     <ul class="space-y-2 text-sm text-muted font-light">
                         <li>• FL Studio & BandLab</li>
@@ -449,7 +499,7 @@
                     </ul>
                 </div>
 
-                <div class="rounded-2xl bg-paper border hairline p-6">
+                <div class="soft-card rounded-2xl p-6">
                     <h3 class="font-serif text-lg text-ink mb-4">Certificaciones</h3>
                     <ul class="space-y-2 text-sm text-muted font-light">
                         <li>• Inbound Sales & Marketing (HubSpot)</li>
@@ -464,13 +514,13 @@
     </section>
 
     <!-- Contacto -->
-    <section id="contacto" class="py-24 border-t hairline">
+    <section id="contacto" class="py-24 md:py-28 border-t hairline">
         <div class="max-w-6xl mx-auto px-6">
-            <div class="rounded-3xl bg-linen/70 border hairline p-8 md:p-14 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center reveal">
+            <div class="soft-card rounded-3xl p-8 md:p-14 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center reveal">
                 <div class="lg:col-span-6 space-y-6">
-                    <p class="text-xs uppercase tracking-[0.2em] text-sage">Contacto</p>
+                    <p class="text-xs uppercase tracking-[0.22em] text-clay font-medium">Contacto</p>
                     <h2 class="font-serif text-3xl md:text-5xl text-ink leading-tight">
-                        Hablemos de tu <span class="italic">próximo proyecto</span>
+                        Hablemos de tu <span class="italic text-sage">próximo proyecto</span>
                     </h2>
                     <p class="text-muted text-base md:text-lg font-light leading-relaxed">
                         ¿Buscas sumar estrategia de booking, operaciones o desarrollo comercial a tu agencia o proyecto musical?
@@ -478,11 +528,11 @@
 
                     <div class="flex flex-col sm:flex-row gap-4 pt-2">
                         <a href="mailto:isaac16pastrana10@gmail.com"
-                           class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-ink text-paper hover:bg-sage transition-colors text-sm tracking-wide">
+                           class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-ink text-paper hover:bg-sage transition-colors text-sm tracking-wide shadow-md shadow-ink/10">
                             Enviar Correo
                         </a>
                         <a href="https://wa.me/5215548379919" target="_blank" rel="noopener noreferrer"
-                           class="inline-flex items-center justify-center px-7 py-3.5 rounded-full border border-ink/20 text-ink hover:border-ink transition-colors text-sm tracking-wide">
+                           class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-paper border hairline text-ink hover:border-sage hover:text-sage transition-colors text-sm tracking-wide">
                             WhatsApp Directo
                         </a>
                     </div>
