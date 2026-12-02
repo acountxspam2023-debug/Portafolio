@@ -7,7 +7,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Caveat:wght@500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
@@ -15,6 +15,7 @@
                     fontFamily: {
                         sans: ['"Plus Jakarta Sans"', 'sans-serif'],
                         serif: ['"Bricolage Grotesque"', 'sans-serif'],
+                        hand: ['"Caveat"', 'cursive'],
                     },
                     colors: {
                         paper: '#F9F7F2',
@@ -32,6 +33,7 @@
         body {
             background-color: #F9F7F2;
             color: #1A1816;
+            overflow-x: clip;
         }
         .reveal {
             opacity: 0;
@@ -61,30 +63,59 @@
             filter: blur(80px);
             pointer-events: none;
         }
-        /* Animación de subrayado SVG en el Hero */
+
+        /* Estilo editorial propio para el nombre en el Hero */
+        .hero-name-outline {
+            color: #4A6151;
+            -webkit-text-stroke: 1.5px #1A1816;
+            text-shadow: 4px 4px 0px rgba(184, 107, 82, 0.24);
+        }
+        @media (max-width: 640px) {
+            .hero-name-outline {
+                -webkit-text-stroke: 1px #1A1816;
+                text-shadow: 3px 3px 0px rgba(184, 107, 82, 0.24);
+            }
+        }
+
+        /* Animación de trazo SVG en el Hero */
         .draw-underline {
-            stroke-dasharray: 320;
-            stroke-dashoffset: 320;
-            animation: drawLine 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards;
+            stroke-dasharray: 420;
+            stroke-dashoffset: 420;
+            animation: drawLine 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
         }
         @keyframes drawLine {
             to { stroke-dashoffset: 0; }
+        }
+
+        /* Animación de la flecha a mano en la Playlist */
+        .playlist-arrow-shaft {
+            stroke-dasharray: 180;
+            stroke-dashoffset: 180;
+            transition: stroke-dashoffset 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .playlist-arrow-head {
+            stroke-dasharray: 80;
+            stroke-dashoffset: 80;
+            transition: stroke-dashoffset 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.65s;
+        }
+        .playlist-note-text {
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity 0.6s ease 0.75s, transform 0.6s ease 0.75s;
+        }
+        .playlist-callout.drawn .playlist-arrow-shaft,
+        .playlist-callout.drawn .playlist-arrow-head {
+            stroke-dashoffset: 0;
+        }
+        .playlist-callout.drawn .playlist-note-text {
+            opacity: 1;
+            transform: translateY(0);
         }
     </style>
 </head>
 <body class="antialiased selection:bg-sage/20 selection:text-ink">
 
-    <!-- SVG 1: Trazo orgánico de fondo que se dibuja con el scroll -->
-    <svg id="scroll-route-svg" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-20" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="none" aria-hidden="true">
-        <path id="scroll-route-path"
-              d="M -60 120 C 260 60, 180 340, 420 420 C 660 500, 980 220, 1180 360 C 1380 500, 1120 760, 1500 840"
-              stroke="#4A6151"
-              stroke-width="2"
-              stroke-linecap="round"
-              vector-effect="non-scaling-stroke" />
-    </svg>
-
-    <!-- SVG 2: Sello de vinilo giratorio (rota con el scroll + botón volver arriba) -->
+    <!-- Sello de vinilo giratorio (rota con el scroll + botón volver arriba) -->
     <button id="scroll-vinyl-btn" aria-label="Volver arriba"
             class="fixed bottom-6 right-6 z-40 w-16 h-16 rounded-full bg-paper/90 backdrop-blur-md border hairline shadow-lg shadow-ink/10 flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300 hover:scale-105 hover:border-sage group">
         <svg id="vinyl-ring" class="w-full h-full p-1" viewBox="0 0 100 100">
@@ -103,9 +134,9 @@
     </button>
 
     <!-- Navbar -->
-    <nav class="fixed top-0 w-full z-50 bg-paper/80 backdrop-blur-md border-b hairline">
+    <nav class="fixed top-0 w-full z-50 bg-paper/85 backdrop-blur-md border-b hairline">
         <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-            <a href="#inicio" class="font-serif font-semibold text-xl tracking-tight text-ink flex items-center gap-2">
+            <a href="#inicio" class="font-serif font-bold text-xl tracking-tight text-ink flex items-center gap-2">
                 <span class="w-2 h-2 rounded-full bg-clay"></span>
                 <span>Isaac <span class="text-sage">Pastrana</span></span>
             </a>
@@ -128,6 +159,11 @@
             </button>
         </div>
 
+        <!-- Barra de progreso minimalista de lectura -->
+        <div class="w-full h-[2px] bg-transparent">
+            <div id="scroll-progress-bar" class="h-full bg-gradient-to-r from-sage via-clay to-sage w-0 transition-[width] duration-75"></div>
+        </div>
+
         <!-- Mobile Menu -->
         <div id="mobile-menu" class="hidden md:hidden bg-paper border-b hairline px-6 py-5 space-y-3 text-sm">
             <a href="#acerca" class="block py-1 text-muted hover:text-ink">Perfil</a>
@@ -147,20 +183,34 @@
             <div class="ambient-blob absolute bottom-0 -right-24 w-[28rem] h-[28rem] rounded-full bg-clay/15"></div>
 
             <div class="max-w-5xl mx-auto px-6 py-20 text-center relative z-10 reveal">
-                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/70 border hairline text-xs uppercase tracking-[0.2em] text-sage mb-8 shadow-sm">
+                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/75 border hairline text-xs uppercase tracking-[0.2em] text-sage mb-9 shadow-sm">
                     <span class="w-1.5 h-1.5 rounded-full bg-clay"></span>
                     CDMX · Portafolio & CV
                 </div>
 
-                <h1 class="font-serif text-5xl sm:text-7xl md:text-[5.5rem] font-semibold tracking-tight text-ink leading-[1.03] mb-7">
-                    Isaac
-                    <span class="relative inline-block font-medium text-sage">
-                        Pastrana
-                        <svg class="absolute -bottom-2 left-0 w-full h-3 overflow-visible" viewBox="0 0 220 14" fill="none" preserveAspectRatio="none">
-                            <path class="draw-underline" d="M3 10 C 65 2, 155 2, 217 9" stroke="#B86B52" stroke-width="2.5" stroke-linecap="round" />
-                        </svg>
+                <!-- Wordmark con estilo propio -->
+                <div class="relative inline-block mb-9">
+                    <h1 class="font-serif leading-[0.94] tracking-tight select-none">
+                        <span class="flex items-center justify-center gap-3 sm:gap-4 text-5xl sm:text-7xl md:text-[5.8rem] font-extrabold text-ink">
+                            <span>ISAAC</span>
+                            <!-- Estrella editorial SVG -->
+                            <svg class="w-7 h-7 sm:w-10 sm:h-10 text-clay shrink-0 -mt-2" viewBox="0 0 36 36" fill="currentColor" aria-hidden="true">
+                                <path d="M18 0C19.2 10.2 25.8 16.8 36 18C25.8 19.2 19.2 25.8 18 36C16.8 25.8 10.2 19.2 0 18C10.2 16.8 16.8 10.2 18 0Z"/>
+                            </svg>
+                        </span>
+                        <span class="relative inline-block text-5xl sm:text-7xl md:text-[6.2rem] font-extrabold hero-name-outline mt-1">
+                            PASTRANA
+                            <!-- Trazo orgánico animado debajo -->
+                            <svg class="absolute -bottom-3 left-0 w-full h-4 overflow-visible" viewBox="0 0 360 18" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                                <path class="draw-underline" d="M4 12 C 95 2, 245 2, 356 11" stroke="#B86B52" stroke-width="3" stroke-linecap="round" />
+                            </svg>
+                        </span>
+                    </h1>
+                    <!-- Etiqueta manuscrita sutil -->
+                    <span class="hidden sm:inline-block absolute -top-5 -right-12 font-hand text-xl text-clay -rotate-6">
+                        A&R · Booking
                     </span>
-                </h1>
+                </div>
 
                 <div class="flex flex-wrap items-center justify-center gap-2 mb-8">
                     <span class="px-3.5 py-1 rounded-full bg-linen text-xs text-ink/80 tracking-wide">Artist Management & Booking</span>
@@ -293,7 +343,6 @@
                                     <img src="./hola/estavaxti.jpg" alt="Flag City - Esta va por ti ma 1" class="carousel-item absolute inset-0 w-full h-full object-contain p-3 transition-opacity duration-500 opacity-100">
                                     <img src="./hola/estavaxporti1.jpg" alt="Flag City - Esta va por ti ma 2" class="carousel-item absolute inset-0 w-full h-full object-contain p-3 transition-opacity duration-500 opacity-0 pointer-events-none">
                                     <img src="./hola/estavaxporti2.jpg" alt="Flag City - Esta va por ti ma 3" class="carousel-item absolute inset-0 w-full h-full object-contain p-3 transition-opacity duration-500 opacity-0 pointer-events-none">
-                                    <!-- AQUÍ SE AGREGARÁN LAS FOTOS NUEVAS DE ESTA VA POR TI MA -->
                                 </div>
 
                                 <button type="button" class="carousel-prev absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-paper/95 hover:bg-ink hover:text-paper text-ink border hairline flex items-center justify-center shadow-sm transition">
@@ -334,7 +383,7 @@
                                 </div>
                             </div>
 
-                            <!-- Espacio reservado para agregar el video vía YouTube Short u otro enlace -->
+                            <!-- Espacio reservado para material adicional -->
                             <div class="soft-card rounded-2xl border-dashed border-2 border-sage/30 p-5 text-center">
                                 <p class="font-serif font-medium text-base text-ink">+ Más videos y fotos de "Esta va por ti ma"</p>
                                 <p class="text-xs text-muted mt-1">Espacio listo para agregar material adicional</p>
@@ -430,7 +479,7 @@
                     </p>
                 </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
                     <div class="soft-card rounded-2xl p-6 md:p-8 reveal">
                         <h3 class="font-serif font-semibold text-2xl text-ink mb-2">Mis Canciones <span class="font-normal text-sage">(Producción)</span></h3>
                         <p class="text-muted text-sm mb-6 font-light">
@@ -444,17 +493,42 @@
                         </iframe>
                     </div>
 
-                    <div class="soft-card rounded-2xl p-6 md:p-8 reveal">
-                        <h3 class="font-serif font-semibold text-2xl text-ink mb-2">Mi Playlist <span class="font-normal text-sage">(Curaduría / A&R)</span></h3>
-                        <p class="text-muted text-sm mb-6 font-light">
-                            Selección curada personalmente que refleja mi criterio musical y búsqueda de nuevos talentos.
-                        </p>
-                        <iframe style="border-radius:12px"
-                            src="https://open.spotify.com/embed/playlist/7omcMo4RGXnZHxNNLSuCXr?utm_source=generator"
-                            width="100%" height="352" frameborder="0" allowfullscreen=""
-                            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                            loading="lazy">
-                        </iframe>
+                    <!-- Tarjeta Playlist + Flecha SVG animada -->
+                    <div class="relative reveal">
+                        <div class="soft-card rounded-2xl p-6 md:p-8">
+                            <h3 class="font-serif font-semibold text-2xl text-ink mb-2">Mi Playlist <span class="font-normal text-sage">(Curaduría / A&R)</span></h3>
+                            <p class="text-muted text-sm mb-6 font-light">
+                                Selección curada personalmente que refleja mi criterio musical y búsqueda de nuevos talentos.
+                            </p>
+                            <iframe style="border-radius:12px"
+                                src="https://open.spotify.com/embed/playlist/7omcMo4RGXnZHxNNLSuCXr?utm_source=generator"
+                                width="100%" height="352" frameborder="0" allowfullscreen=""
+                                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                                loading="lazy">
+                            </iframe>
+                        </div>
+
+                        <!-- Flecha SVG animada + Nota manuscrita A&R -->
+                        <div id="playlist-callout" class="playlist-callout mt-4 flex flex-col items-end pr-2 xl:mt-0 xl:absolute xl:-right-48 xl:bottom-4 xl:w-44 xl:items-start pointer-events-none select-none">
+                            <svg class="w-20 h-20 text-clay -mb-1 xl:w-24 xl:h-24" viewBox="0 0 110 110" fill="none" aria-hidden="true">
+                                <!-- Curva principal apuntando arriba a la izquierda hacia la playlist -->
+                                <path class="playlist-arrow-shaft"
+                                      d="M 82 100 C 86 64, 62 36, 16 24"
+                                      stroke="currentColor"
+                                      stroke-width="3.2"
+                                      stroke-linecap="round" />
+                                <!-- Punta de flecha estilo trazo a mano -->
+                                <path class="playlist-arrow-head"
+                                      d="M 38 14 L 14 23 L 28 45"
+                                      stroke="currentColor"
+                                      stroke-width="3.2"
+                                      stroke-linecap="round"
+                                      stroke-linejoin="round" />
+                            </svg>
+                            <p class="playlist-note-text font-hand text-xl sm:text-2xl leading-snug text-clay text-right xl:text-left -rotate-2 max-w-[230px] xl:max-w-[180px]">
+                                Curada desde 2023 — ya tenía en la mira a artistas que hoy están pegando
+                            </p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -677,6 +751,20 @@
         }, { threshold: 0.1 });
         document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
+        // Animación de la flecha SVG de la Playlist al entrar en pantalla
+        const playlistCallout = document.getElementById('playlist-callout');
+        if (playlistCallout) {
+            const arrowObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        playlistCallout.classList.add('drawn');
+                        arrowObserver.unobserve(playlistCallout);
+                    }
+                });
+            }, { threshold: 0.35 });
+            arrowObserver.observe(playlistCallout);
+        }
+
         // Carruseles
         document.querySelectorAll('[data-carousel]').forEach(carousel => {
             const items = Array.from(carousel.querySelectorAll('.carousel-item'));
@@ -708,44 +796,36 @@
             carousel.querySelector('.carousel-next').addEventListener('click', () => showSlide(current + 1));
         });
 
-        // Animaciones SVG vinculadas al scroll
-        const routePath = document.getElementById('scroll-route-path');
+        // Barra de progreso superior + Sello de vinilo giratorio
+        const progressBar = document.getElementById('scroll-progress-bar');
         const vinylBtn = document.getElementById('scroll-vinyl-btn');
         const vinylRing = document.getElementById('vinyl-ring');
 
-        if (routePath) {
-            const pathLength = routePath.getTotalLength();
-            routePath.style.strokeDasharray = pathLength;
-            routePath.style.strokeDashoffset = pathLength;
+        let ticking = false;
+        const updateScrollUI = () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? Math.min(Math.max(scrollTop / docHeight, 0), 1) : 0;
 
-            let ticking = false;
+            if (progressBar) {
+                progressBar.style.width = `${progress * 100}%`;
+            }
+            if (vinylBtn && vinylRing) {
+                vinylRing.style.transform = `rotate(${scrollTop * 0.25}deg)`;
+                const show = scrollTop > 260;
+                vinylBtn.classList.toggle('opacity-0', !show);
+                vinylBtn.classList.toggle('pointer-events-none', !show);
+            }
+            ticking = false;
+        };
 
-            const updateScrollSVG = () => {
-                const scrollTop = window.scrollY;
-                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-                const progress = docHeight > 0 ? Math.min(Math.max(scrollTop / docHeight, 0), 1) : 0;
-
-                routePath.style.strokeDashoffset = pathLength * (1 - progress);
-
-                if (vinylBtn && vinylRing) {
-                    vinylRing.style.transform = `rotate(${scrollTop * 0.25}deg)`;
-                    const show = scrollTop > 260;
-                    vinylBtn.classList.toggle('opacity-0', !show);
-                    vinylBtn.classList.toggle('pointer-events-none', !show);
-                }
-
-                ticking = false;
-            };
-
-            window.addEventListener('scroll', () => {
-                if (!ticking) {
-                    window.requestAnimationFrame(updateScrollSVG);
-                    ticking = true;
-                }
-            }, { passive: true });
-
-            updateScrollSVG();
-        }
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                window.requestAnimationFrame(updateScrollUI);
+                ticking = true;
+            }
+        }, { passive: true });
+        updateScrollUI();
 
         if (vinylBtn) {
             vinylBtn.addEventListener('click', () => {
