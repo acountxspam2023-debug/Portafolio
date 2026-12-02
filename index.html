@@ -177,46 +177,37 @@
 
     <main class="relative z-10">
 
-        <!-- Hero -->
-        <section id="inicio" class="min-h-[94vh] flex items-center relative pt-20 overflow-hidden">
+       <!-- Hero -->
+        <section id="inicio" class="min-h-[92vh] flex items-center justify-center relative pt-20 overflow-hidden">
             <div class="ambient-blob absolute -top-24 -left-24 w-96 h-96 rounded-full bg-sage/15"></div>
             <div class="ambient-blob absolute bottom-0 -right-24 w-[28rem] h-[28rem] rounded-full bg-clay/15"></div>
 
-            <div class="max-w-5xl mx-auto px-6 py-20 text-center relative z-10 reveal">
-                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/75 border hairline text-xs uppercase tracking-[0.2em] text-sage mb-9 shadow-sm">
-                    <span class="w-1.5 h-1.5 rounded-full bg-clay"></span>
+            <div class="max-w-5xl mx-auto px-6 py-20 flex flex-col items-center text-center relative z-10 reveal">
+                <!-- Etiqueta siempre centrada arriba -->
+                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/75 border hairline text-xs uppercase tracking-[0.2em] text-sage mb-10 shadow-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-sage"></span>
                     CDMX · Portafolio & CV
                 </div>
 
-                <!-- Wordmark con estilo propio -->
-                <div class="relative inline-block mb-9">
-                    <h1 class="font-serif leading-[0.94] tracking-tight select-none">
-                        <span class="flex items-center justify-center gap-3 sm:gap-4 text-5xl sm:text-7xl md:text-[5.8rem] font-extrabold text-ink">
-                            <span>ISAAC</span>
-                            <!-- Estrella editorial SVG -->
-                            <svg class="w-7 h-7 sm:w-10 sm:h-10 text-clay shrink-0 -mt-2" viewBox="0 0 36 36" fill="currentColor" aria-hidden="true">
-                                <path d="M18 0C19.2 10.2 25.8 16.8 36 18C25.8 19.2 19.2 25.8 18 36C16.8 25.8 10.2 19.2 0 18C10.2 16.8 16.8 10.2 18 0Z"/>
-                            </svg>
-                        </span>
-                        <span class="relative inline-block text-5xl sm:text-7xl md:text-[6.2rem] font-extrabold hero-name-outline mt-1">
-                            PASTRANA
-                            <!-- Trazo orgánico animado debajo -->
-                            <svg class="absolute -bottom-3 left-0 w-full h-4 overflow-visible" viewBox="0 0 360 18" fill="none" preserveAspectRatio="none" aria-hidden="true">
-                                <path class="draw-underline" d="M4 12 C 95 2, 245 2, 356 11" stroke="#B86B52" stroke-width="3" stroke-linecap="round" />
-                            </svg>
-                        </span>
-                    </h1>
-                    <!-- Etiqueta manuscrita sutil -->
-                    <span class="hidden sm:inline-block absolute -top-5 -right-12 font-hand text-xl text-clay -rotate-6">
-                        A&R · Booking
+                <!-- Nombre minimalista y profesional -->
+                <h1 class="font-serif leading-[0.95] tracking-tight select-none mb-10">
+                    <span class="block text-5xl sm:text-7xl md:text-[5.5rem] font-bold text-ink tracking-[-0.03em]">
+                        ISAAC
                     </span>
-                </div>
+                    <span class="relative inline-block text-5xl sm:text-7xl md:text-[5.5rem] font-normal text-sage tracking-[0.06em] mt-1">
+                        PASTRANA
+                        <!-- Trazo minimalista animado -->
+                        <svg class="absolute -bottom-3 left-0 w-full h-3 overflow-visible" viewBox="0 0 360 14" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                            <path class="draw-underline" d="M2 10 C 110 3, 250 3, 358 10" stroke="#B86B52" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                    </span>
+                </h1>
 
                 <div class="flex flex-wrap items-center justify-center gap-2 mb-8">
                     <span class="px-3.5 py-1 rounded-full bg-linen text-xs text-ink/80 tracking-wide">Artist Management & Booking</span>
-                    <span class="text-clay/60">·</span>
+                    <span class="text-muted/40">·</span>
                     <span class="px-3.5 py-1 rounded-full bg-linen text-xs text-ink/80 tracking-wide">Business Development</span>
-                    <span class="text-clay/60">·</span>
+                    <span class="text-muted/40">·</span>
                     <span class="px-3.5 py-1 rounded-full bg-linen text-xs text-ink/80 tracking-wide">Operaciones & Eventos</span>
                 </div>
 
