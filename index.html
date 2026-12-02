@@ -7,7 +7,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Caveat:wght@500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Courier+Prime:ital,wght@0,400;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
@@ -15,7 +15,7 @@
                     fontFamily: {
                         sans: ['"Plus Jakarta Sans"', 'sans-serif'],
                         serif: ['"Bricolage Grotesque"', 'sans-serif'],
-                        hand: ['"Caveat"', 'cursive'],
+                        typewriter: ['"Courier Prime"', 'monospace'],
                     },
                     colors: {
                         paper: '#F9F7F2',
@@ -64,19 +64,6 @@
             pointer-events: none;
         }
 
-        /* Estilo editorial propio para el nombre en el Hero */
-        .hero-name-outline {
-            color: #4A6151;
-            -webkit-text-stroke: 1.5px #1A1816;
-            text-shadow: 4px 4px 0px rgba(184, 107, 82, 0.24);
-        }
-        @media (max-width: 640px) {
-            .hero-name-outline {
-                -webkit-text-stroke: 1px #1A1816;
-                text-shadow: 3px 3px 0px rgba(184, 107, 82, 0.24);
-            }
-        }
-
         /* Animación de trazo SVG en el Hero */
         .draw-underline {
             stroke-dasharray: 420;
@@ -98,18 +85,23 @@
             stroke-dashoffset: 80;
             transition: stroke-dashoffset 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.65s;
         }
-        .playlist-note-text {
-            opacity: 0;
-            transform: translateY(8px);
-            transition: opacity 0.6s ease 0.75s, transform 0.6s ease 0.75s;
-        }
         .playlist-callout.drawn .playlist-arrow-shaft,
         .playlist-callout.drawn .playlist-arrow-head {
             stroke-dashoffset: 0;
         }
-        .playlist-callout.drawn .playlist-note-text {
-            opacity: 1;
-            transform: translateY(0);
+
+        /* Cursor parpadeante estilo máquina de escribir */
+        .typewriter-cursor {
+            display: inline-block;
+            width: 1.5px;
+            height: 1em;
+            background-color: #B86B52;
+            vertical-align: -2px;
+            margin-left: 2px;
+            animation: blinkCaret 0.85s step-end infinite;
+        }
+        @keyframes blinkCaret {
+            50% { opacity: 0; }
         }
     </style>
 </head>
@@ -177,7 +169,7 @@
 
     <main class="relative z-10">
 
-       <!-- Hero -->
+        <!-- Hero -->
         <section id="inicio" class="min-h-[92vh] flex items-center justify-center relative pt-20 overflow-hidden">
             <div class="ambient-blob absolute -top-24 -left-24 w-96 h-96 rounded-full bg-sage/15"></div>
             <div class="ambient-blob absolute bottom-0 -right-24 w-[28rem] h-[28rem] rounded-full bg-clay/15"></div>
@@ -484,7 +476,7 @@
                         </iframe>
                     </div>
 
-                    <!-- Tarjeta Playlist + Flecha SVG animada -->
+                    <!-- Tarjeta Playlist + Flecha SVG animada + Máquina de escribir -->
                     <div class="relative reveal">
                         <div class="soft-card rounded-2xl p-6 md:p-8">
                             <h3 class="font-serif font-semibold text-2xl text-ink mb-2">Mi Playlist <span class="font-normal text-sage">(Curaduría / A&R)</span></h3>
@@ -499,25 +491,23 @@
                             </iframe>
                         </div>
 
-                        <!-- Flecha SVG animada + Nota manuscrita A&R -->
-                        <div id="playlist-callout" class="playlist-callout mt-4 flex flex-col items-end pr-2 xl:mt-0 xl:absolute xl:-right-48 xl:bottom-4 xl:w-44 xl:items-start pointer-events-none select-none">
-                            <svg class="w-20 h-20 text-clay -mb-1 xl:w-24 xl:h-24" viewBox="0 0 110 110" fill="none" aria-hidden="true">
-                                <!-- Curva principal apuntando arriba a la izquierda hacia la playlist -->
+                        <!-- Flecha SVG animada + Nota estilo máquina de escribir -->
+                        <div id="playlist-callout" class="playlist-callout mt-4 flex flex-col items-end pr-2 xl:mt-0 xl:absolute xl:-right-48 xl:bottom-6 xl:w-44 xl:items-start pointer-events-none select-none">
+                            <svg class="w-16 h-16 text-clay mb-1 xl:w-20 xl:h-20" viewBox="0 0 110 110" fill="none" aria-hidden="true">
                                 <path class="playlist-arrow-shaft"
                                       d="M 82 100 C 86 64, 62 36, 16 24"
                                       stroke="currentColor"
-                                      stroke-width="3.2"
+                                      stroke-width="2.6"
                                       stroke-linecap="round" />
-                                <!-- Punta de flecha estilo trazo a mano -->
                                 <path class="playlist-arrow-head"
                                       d="M 38 14 L 14 23 L 28 45"
                                       stroke="currentColor"
-                                      stroke-width="3.2"
+                                      stroke-width="2.6"
                                       stroke-linecap="round"
                                       stroke-linejoin="round" />
                             </svg>
-                            <p class="playlist-note-text font-hand text-xl sm:text-2xl leading-snug text-clay text-right xl:text-left -rotate-2 max-w-[230px] xl:max-w-[180px]">
-                                Curada desde 2023 — ya tenía en la mira a artistas que hoy están pegando
+                            <p class="font-typewriter text-xs sm:text-[13px] leading-relaxed text-clay/90 text-right xl:text-left max-w-[210px] xl:max-w-[175px] min-h-[3.5rem]">
+                                <span id="playlist-typed-text" data-text="armada desde 2023 · varios de aquí apenas empezaban."></span><span id="playlist-cursor" class="typewriter-cursor opacity-0"></span>
                             </p>
                         </div>
                     </div>
@@ -742,14 +732,31 @@
         }, { threshold: 0.1 });
         document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-        // Animación de la flecha SVG de la Playlist al entrar en pantalla
+        // Animación de la flecha SVG + efecto máquina de escribir al entrar en pantalla
         const playlistCallout = document.getElementById('playlist-callout');
-        if (playlistCallout) {
+        const typedEl = document.getElementById('playlist-typed-text');
+        const cursorEl = document.getElementById('playlist-cursor');
+
+        if (playlistCallout && typedEl) {
+            const fullText = typedEl.getAttribute('data-text') || '';
             const arrowObserver = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
                         playlistCallout.classList.add('drawn');
                         arrowObserver.unobserve(playlistCallout);
+
+                        setTimeout(() => {
+                            if (cursorEl) cursorEl.classList.remove('opacity-0');
+                            let i = 0;
+                            const typeNext = () => {
+                                if (i < fullText.length) {
+                                    typedEl.textContent += fullText.charAt(i);
+                                    i++;
+                                    setTimeout(typeNext, 32);
+                                }
+                            };
+                            typeNext();
+                        }, 650);
                     }
                 });
             }, { threshold: 0.35 });
